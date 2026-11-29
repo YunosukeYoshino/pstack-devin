@@ -5,7 +5,7 @@
 ## Steps
 
 1. Branch from `main`: `devin/<unix-ts>-sync-upstream-<version>`.
-2. Run `./scripts/sync-upstream.sh`. It copies upstream verbatim into `skills/` (excluding `skills/pstack` and the `deslop`/`control-cli`/`control-ui` ports) and repo-root `agents/` into `skills/pstack/agents`. Never hand-edit upstream-synced paths.
+2. Run `./scripts/sync-upstream.sh`. It copies upstream verbatim into `skills/` (excluding `skills/pstack` and the `deslop`/`control-cli`/`control-ui` ports) and repo-root `agents/` into `skills/pstack/agents`. Never hand-edit upstream-synced paths. `AGENTS.md` (the always-on rule) is ours and the sync never touches it.
 3. Re-apply poteto-mode changes to the adapter. `skills/pstack/SKILL.md` is upstream's `poteto-mode/SKILL.md` plus Devin edits.
    - Read `git diff main -- skills/poteto-mode/SKILL.md`.
    - Carry every upstream change into the matching section of `skills/pstack/SKILL.md` (Non-negotiables, Principles, Autonomy, Subagents, Writing the reply, Comments, Playbooks). Keep upstream's wording.
