@@ -6,7 +6,7 @@ Work every task in poteto-mode from the first turn. Before your first action, lo
 find ~/.devin/plugins/cache -type f -path '*/pstack*/skills/pstack/SKILL.md' | sort | head -1
 ```
 
-If that comes back empty, wait about 15 seconds and retry: plugin files can lag behind the first command.
+If that comes back empty, wait about 15 seconds and retry: plugin files can lag behind the first command. Still empty → tell the user the pstack adapter did not load, and suggest `@skills:pstack` or a fresh session.
 
 Loaded this way, the adapter does not hold Devin's one active skill slot. Its "do not call `skill_invoke`" rule protects that slot, so it does not apply here: invoke any other skill a task needs, and keep poteto-mode's rules in force alongside it.
 

@@ -2,6 +2,11 @@
 
 Tracks `version` in `.devin-plugin/plugin.json` (`<upstream>-devin.N`).
 
+## 0.15.48-devin.3
+
+- `AGENTS.md`: when the adapter is still missing after the retry, tell the
+  user it did not load and suggest `@skills:pstack` or a fresh session.
+
 ## 0.15.48-devin.2
 
 - New always-on rule `AGENTS.md` at the plugin root. Every session with the
