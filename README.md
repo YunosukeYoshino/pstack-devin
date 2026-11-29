@@ -12,6 +12,8 @@ Devin keeps exactly **one skill active** at a time: invoking another skill repla
 - **`skills/<name>/`** — the complete pstack skill library (verbatim from upstream), including `poteto-mode` with its 22 playbooks, `references/`, `scripts/`, and `worker.md`. Each leaf is directly invocable (`/pstack-devin:unslop`, `/pstack-devin:how`, …) — matching [pstack-ports/devin-pstack](https://github.com/pstack-ports/devin-pstack)'s UX — and when the adapter routes to "the `how` skill" the session reads `skills/how/SKILL.md` as a file instead of invoking a skill, so routing never disturbs the active skill.
 - **`skills/{deslop,control-cli,control-ui}`** — the `cursor-team-kit` skills pstack playbooks call, ported from [pstack-ports/devin-pstack](https://github.com/pstack-ports/devin-pstack) (not part of upstream pstack; synced by hand).
 
+- **`AGENTS.md`**: an always-on plugin rule. Every session with the plugin installed reads the adapter from its first turn, so poteto-mode applies without typing `@skills:pstack`. Tell the session to work without poteto-mode to opt out for that session.
+
 Because the library is bundled as real files inside the plugin, installed plugins materialize under `~/.devin/plugins/cache/` (per session — a fresh session after install is what materializes them) and every reference resolves on disk. If the find anchor in the skill comes back empty on an older session, start a fresh session; the adapter says so itself when it happens.
 
 ## Install
@@ -34,7 +36,7 @@ For organization-wide install, install the repo URL under your org's plugin sett
 
 ## Usage
 
-Start non-trivial tasks with the adapter:
+`AGENTS.md` already puts every session in poteto-mode. Invoke the adapter explicitly when the plugin's rule is not loaded, or to restart the mode after another skill took over:
 
 ```
 @skills:pstack this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro first, then fix and verify.
@@ -172,6 +174,6 @@ MIT — inherited from upstream ([Lauren Tan](LICENSE)). `skills/` is verbatim u
 
 [poteto-mode](https://github.com/backnotprop/pstack)（pstack）を Devin Cloud で動かすための単一 plugin。Devin は active な skill が1つだけなので、`poteto-mode` が内部で `how`/`architect` 等を invoke する設計がそのままでは噛み合わない。本 repo は全 leaf skill を `skills/` に同梱し、`@skills:pstack` 1本が内部参照で読む形に統合したアダプター。各 leaf skill は `/pstack-devin:<name>` として個別に invoke も可能（公式 port と同じ UX）。
 
-インストール: Devin の Settings → Plugins からこの repo の URL を install → 任意のセッションで `@skills:pstack <タスク>`。leaf skill は `/pstack-devin:<name>`（例: `/pstack-devin:how`、`/pstack-devin:interrogate`）でも直接起動できる。全 skill/原理の一覧表は英語版 Usage 節参照。`/pstack-devin:poteto-mode` ではなく `/pstack-devin:pstack`（adapter）を使うこと——生 leaf は Devin の子セッション委譲を知らない。
+インストール: Devin の Settings → Plugins からこの repo の URL を install。plugin 直下の `AGENTS.md` が always-on rule として読まれるので、どのセッションも最初のターンから poteto-mode で動く（明示するなら `@skills:pstack <タスク>`）。leaf skill は `/pstack-devin:<name>`（例: `/pstack-devin:how`、`/pstack-devin:interrogate`）でも直接起動できる。全 skill/原理の一覧表は英語版 Usage 節参照。`/pstack-devin:poteto-mode` ではなく `/pstack-devin:pstack`（adapter）を使うこと——生 leaf は Devin の子セッション委譲を知らない。
 
 </details>

@@ -2,6 +2,14 @@
 
 Tracks `version` in `.devin-plugin/plugin.json` (`<upstream>-devin.N`).
 
+## 0.15.48-devin.2
+
+- New always-on rule `AGENTS.md` at the plugin root. Every session with the
+  plugin reads `skills/pstack/SKILL.md` before its first action, so
+  poteto-mode applies from the first turn without `@skills:pstack`. Loaded
+  as a rule, the adapter leaves the one-active-skill slot free, so other
+  skills stay invocable.
+
 ## 0.15.48-devin.1
 
 - Sync `skills/` and `skills/pstack/agents` to backnotprop/pstack 0.15.48
