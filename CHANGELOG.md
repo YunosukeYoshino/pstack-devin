@@ -2,6 +2,16 @@
 
 Tracks `version` in `.devin-plugin/plugin.json` (`<upstream>-devin.N`).
 
+## 0.15.49-devin.1
+
+- Sync `skills/` and `skills/pstack/agents` to backnotprop/pstack 0.15.49
+  (`3d02484`), up from 0.15.48. No new or removed skills.
+- statechart can now also check a Lean 4 proof and draw its lemma
+  dependencies and proof tree as Mermaid (new `scripts/lean/` pipeline and
+  tests). poteto-help's statechart row follows.
+- poteto-mode `SKILL.md` is unchanged and the diff adds no Cursor-only
+  terms, so the adapter needed no edits.
+
 ## 0.15.48-devin.3
 
 - `AGENTS.md`: when the adapter is still missing after the retry, tell the
