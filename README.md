@@ -82,6 +82,7 @@ Prefer `/pstack-devin:pstack` (the adapter) over `/pstack-devin:poteto-mode`: th
 | [`/pstack-devin:setup-pstack`](./skills/setup-pstack/SKILL.md) | you want to pick which models pstack uses per role. |
 | [`/pstack-devin:reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 | [`/pstack-devin:correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes; fixes each at the highest level that works. |
+| [`/pstack-devin:no-prose`](./skills/no-prose/SKILL.md) | you want agent-facing docs, rules, and skills audited: enforceable rules become checks, the rest is pruned by blinded ablation. |
 | [`/pstack-devin:teach`](./skills/teach/SKILL.md) | you want to actually understand a change, built up diagram by diagram. |
 | [`/pstack-devin:tdd`](./skills/tdd/SKILL.md) | there's a cheap local test path: failing test first, then the fix. |
 | [`/pstack-devin:benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you measured a speedup or regression and want the number vetted before acting on it. |
@@ -152,7 +153,7 @@ The adapter preserves pstack's content verbatim and rewrites only the harness su
 
 ## Tracking upstream
 
-`skills/` currently mirrors [backnotprop/pstack](https://github.com/backnotprop/pstack) at v0.15.49, which itself tracks [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack). To refresh:
+`skills/` currently mirrors [backnotprop/pstack](https://github.com/backnotprop/pstack) at v0.15.51, which itself tracks [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack). To refresh:
 
 ```bash
 ./scripts/sync-upstream.sh            # from backnotprop/pstack main

@@ -2,6 +2,24 @@
 
 Tracks `version` in `.devin-plugin/plugin.json` (`<upstream>-devin.N`).
 
+## 0.15.51-devin.1
+
+- Sync `skills/` and `skills/pstack/agents` to backnotprop/pstack 0.15.51
+  (`691e258`), up from 0.15.49.
+- New skill `no-prose` (audit agent-facing prose, encode enforceable rules
+  as code and checks, prune the rest by blinded ablation). Listed in
+  README. poteto-help routes to it. No removed skills.
+- Eval playbook gains preregistration, control arms, ablation, `k >= 2`
+  trials, and deterministic grading before the judge. statechart prose
+  tightened.
+- poteto-mode `SKILL.md` Harness now covers Antigravity. The adapter maps
+  `invoke_subagent` (drop `TypeName`), `ask_question`, and `schedule` onto
+  Devin tools, and says upstream's other-harness mappings and
+  `docs/harness/antigravity.md` do not apply on Devin. Skill folders now
+  name `AGENTS.md` and `.devin/rules/*.md` as the rules folders `no-prose`
+  inventories. Two new rows in `docs/devin-mapping.tsv`; its base version
+  row now reads 0.15.51.
+
 ## 0.15.49-devin.2
 
 - Fix Devin plugin-cache discovery. The always-on rule, adapter, and child-session
