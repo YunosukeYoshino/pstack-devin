@@ -3,7 +3,7 @@
 Work every task in poteto-mode from the first turn. Before your first action, locate and read the pstack adapter in full, then follow it as if it were the active skill:
 
 ```bash
-find ~/.devin/plugins/cache -type f -path '*/pstack*/skills/pstack/SKILL.md' | sort | head -1
+find ~/.devin/plugins_cache/cache -type f -path '*pstack-devin*' -path '*/skills/pstack/SKILL.md' 2>/dev/null | sort | head -1
 ```
 
 If that comes back empty, wait about 15 seconds and retry: plugin files can lag behind the first command. Still empty → tell the user the pstack adapter did not load, and suggest `@skills:pstack` or a fresh session.

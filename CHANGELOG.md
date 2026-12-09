@@ -20,6 +20,13 @@ Tracks `version` in `.devin-plugin/plugin.json` (`<upstream>-devin.N`).
   inventories. Two new rows in `docs/devin-mapping.tsv`; its base version
   row now reads 0.15.51.
 
+## 0.15.49-devin.2
+
+- Fix Devin plugin-cache discovery. The always-on rule, adapter, and child-session
+  kickoff lines now look under `~/.devin/plugins_cache/cache` and match the encoded
+  `pstack-devin` cache directory, instead of the nonexistent `~/.devin/plugins/cache`
+  layout and a `*/pstack*` pattern that cannot match it.
+
 ## 0.15.49-devin.1
 
 - Sync `skills/` and `skills/pstack/agents` to backnotprop/pstack 0.15.49

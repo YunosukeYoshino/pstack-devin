@@ -14,7 +14,7 @@ Devin keeps exactly **one skill active** at a time: invoking another skill repla
 
 - **`AGENTS.md`**: an always-on plugin rule. Every session with the plugin installed reads the adapter from its first turn, so poteto-mode applies without typing `@skills:pstack`. Tell the session to work without poteto-mode to opt out for that session.
 
-Because the library is bundled as real files inside the plugin, installed plugins materialize under `~/.devin/plugins/cache/` (per session — a fresh session after install is what materializes them) and every reference resolves on disk. If the find anchor in the skill comes back empty on an older session, start a fresh session; the adapter says so itself when it happens.
+Because the library is bundled as real files inside the plugin, installed plugins materialize under `~/.devin/plugins_cache/cache/` (per session — a fresh session after install is what materializes them) and every reference resolves on disk. If the find anchor in the skill comes back empty on an older session, start a fresh session; the adapter says so itself when it happens.
 
 ## Install
 
